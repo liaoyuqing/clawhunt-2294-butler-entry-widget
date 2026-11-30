@@ -1,4 +1,12 @@
-import behavior, { buildFabProbeSnapshot } from './behaviors/butler-fab-behavior';
+import { butlerFabBehavior, buildFabProbeSnapshot } from './behaviors/butler-fab-behavior';
+
+/**
+ * 注入用的就是模块里那份 Behavior 实例本身。
+ * 构建产物是 CommonJS：`exports.default = resolveDefaultExport(exports.butlerFabBehavior)`，
+ * 在没有 Behavior 构造器的单测环境里两者是同一个纯定义对象，在真机里是同一个构造结果——
+ * 统一取具名导出，避免经过一层包装对象导致页面拿到的 behaviors 项不是 Behavior。
+ */
+const behavior: any = butlerFabBehavior;
 
 /** 诊断入口的实现（顶层函数，便于在调试器里直接调用） */
 function butlerFabProbe(this: unknown): Record<string, unknown> {

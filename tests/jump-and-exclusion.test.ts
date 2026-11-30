@@ -47,9 +47,9 @@ describe('活动详情页点击跳转参数（AC3）', () => {
     });
   });
 
-  it('纯函数 buildButlerChatUrl：只有 entry_page 时不带 ctx', () => {
-    expect(buildButlerChatUrl('pages/index/index', { id: '' })).toBe('pages/butler/chat?entry_page=pages%2Findex%2Findex');
-    expect(buildButlerChatUrl('/pages/mine/mine', null)).toBe('pages/butler/chat?entry_page=pages%2Fmine%2Fmine');
+  it('纯函数 buildButlerChatUrl：没有业务 id 时 ctx 传空串，两个参数始终成对', () => {
+    expect(buildButlerChatUrl('pages/index/index', { id: '' })).toBe('pages/butler/chat?entry_page=pages%2Findex%2Findex&ctx=');
+    expect(buildButlerChatUrl('/pages/mine/mine', null)).toBe('pages/butler/chat?entry_page=pages%2Fmine%2Fmine&ctx=');
     expect(buildButlerChatUrl('pages/event-detail/event-detail', { id: 'evt_8f21c0d4' })).toBe(
       'pages/butler/chat?entry_page=pages%2Fevent-detail%2Fevent-detail&ctx=evt_8f21c0d4',
     );
@@ -64,10 +64,10 @@ describe('活动详情页点击跳转参数（AC3）', () => {
     const page = openPage('pages/space/space');
     expect(page.getButlerContext()).toEqual({ id: '' });
     page._butlerFabOnTap();
-    expect(parseQuery(mock.calls.navigateTo[0].split('?')[1])).toEqual({ entry_page: 'pages/space/space' });
+    expect(parseQuery(mock.calls.navigateTo[0].split('?')[1])).toEqual({ entry_page: 'pages/space/space', ctx: '' });
   });
 
-  it('页面 getButlerContext 抛异常时仍跳转（只带 entry_page）', () => {
+  it('页面 getButlerContext 抛异常时仍跳转（ctx 为空串）', () => {
     const page = openPage('pages/mine/mine', {
       getButlerContext() {
         throw new Error('page not ready');
@@ -75,7 +75,9 @@ describe('活动详情页点击跳转参数（AC3）', () => {
     });
     page._butlerFabOnTap();
     expect(mock.calls.navigateTo).toHaveLength(1);
-    expect(parseQuery(mock.calls.navigateTo[0].split('?')[1]).ctx).toBeUndefined();
+    // 上下文取不到时 ctx 传空串：URL 里保留这个键，聊天页据此判定“无业务上下文”
+    expect(parseQuery(mock.calls.navigateTo[0].split('?')[1]).ctx).toBe('');
+    expect(parseQuery(mock.calls.navigateTo[0].split('?')[1]).entry_page).toBe('pages/mine/mine');
   });
 });
 

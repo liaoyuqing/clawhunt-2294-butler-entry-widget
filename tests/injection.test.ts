@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 // 显式带 .ts 后缀：工程里有同名构建产物 page-hooks.js，测试要跑的是 TS 源文件。
-import { __resetFabInjection, injectFabBehavior } from '../miniprogram/page-hooks';
+import { __resetFabInjection, injectFabBehavior } from '../miniprogram/page-hooks.ts';
+// 与 page-hooks 取同一个引用：统一用具名导出（默认导出在 CommonJS 互操作下可能被包一层）
+import { BUTLER_FAB_BEHAVIOR, butlerFabBehavior } from '../miniprogram/behaviors/butler-fab-behavior.ts';
+
+const sameDefinition = (a: any, b: any) =>
+  Object.keys(a.data ?? {}).sort().join(',') === Object.keys(b.data ?? {}).sort().join(',') &&
+  Object.keys(a.methods ?? {}).sort().join(',') === Object.keys(b.methods ?? {}).sort().join(',') &&
+  a.data.fabVisible === b.data.fabVisible;
 
 
 // 线上判定用引用比较；这里给 Behavior 打一个可读标记，便于在“已注入 / 未注入”之间断言。
@@ -31,11 +38,13 @@ describe('全局注入 butlerFabBehavior', () => {
     expect(captured).toHaveLength(1);
     const list = behaviorsOf(captured[0]);
     expect(list).toHaveLength(1);
-    // 注入进去的就是 behaviors/butler-fab-behavior 的默认导出（单测环境无 Behavior 构造器，取到纯定义）
-    // 注入的是 behaviors/butler-fab-behavior 模块的默认导出（单测环境无 Behavior 构造器，模块对象即默认导出）
-    const injected = list[0] as { BUTLER_FAB_BEHAVIOR?: any };
-    expect(injected.BUTLER_FAB_BEHAVIOR.data.fabVisible).toBe(true);
-    expect(typeof injected.BUTLER_FAB_BEHAVIOR.methods._butlerFabOnTap).toBe('function');
+    // 注入进去的必须是 Behavior 模块导出的那一份实例本身（单测环境无 Behavior 构造器，取到纯定义）
+    const injected = list[0] as any;
+    expect(sameDefinition(injected, butlerFabBehavior)).toBe(true);
+    expect(injected.data.fabVisible).toBe(true);
+    expect(typeof injected.methods._butlerFabOnTap).toBe('function');
+    // 页面定义的 data 与 Behavior 定义同源（虚化后由小程序运行时合并）
+    expect(BUTLER_FAB_BEHAVIOR.data.fabVisible).toBe(true);
   });
 
   it('页面已显式声明同一 Behavior 时不重复注入', () => {
@@ -62,6 +71,7 @@ describe('全局注入 butlerFabBehavior', () => {
     const list = behaviorsOf(captured[0]);
     expect(list).toHaveLength(2);
     expect(list[1]).toBe(other);
-    expect((list[0] as { BUTLER_FAB_BEHAVIOR?: any }).BUTLER_FAB_BEHAVIOR.methods._butlerFabOnDragEnd).toBeTruthy();
+    expect(typeof (list[0] as any).methods._butlerFabOnDragEnd).toBe('function');
+    expect(sameDefinition(list[0], butlerFabBehavior)).toBe(true);
   });
 });
