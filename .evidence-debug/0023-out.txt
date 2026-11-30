@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "tool": "simulator_open_page",
+  "clientName": "compiler",
+  "result": {
+    "success": true,
+    "page": "pages/butler/chat",
+    "query": "",
+    "scene": 1001
+  }
+}

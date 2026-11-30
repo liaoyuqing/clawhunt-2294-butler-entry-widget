@@ -1,0 +1,11 @@
+{
+  "fabSizeRpx": 112,
+  "defaultRightRpx": 32,
+  "bottomOffsetRpx": 160,
+  "edgeMarginRpx": 24,
+  "dragOpacity": 0.6,
+  "scrollRestoreMs": 1000,
+  "storageKey": "butler_fab_position_v1",
+  "unreadEndpoint": "/api/mini/butler/unread",
+  "chatPagePath": "pages/butler/chat"
+}

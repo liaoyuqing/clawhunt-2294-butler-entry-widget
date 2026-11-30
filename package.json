@@ -1,0 +1,19 @@
+{
+  "name": "butler-fab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间小程序 · 管家悬浮入口组件（components/butler-fab）+ butlerFabBehavior + 页面接入检查",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:pages": "node scripts/build.mjs && node scripts/check-adoption.mjs",
+    "evidence": "node scripts/render-evidence.mjs",
+    "verify": "npm run typecheck && npm run test && npm run check:pages && npm run evidence"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "3.12.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

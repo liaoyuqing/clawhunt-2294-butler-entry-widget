@@ -1,0 +1,33 @@
+{
+  "scenario": "exclusions",
+  "pages": [
+    {
+      "page": "pages/butler/chat",
+      "route": "pages/butler/chat",
+      "visible": false,
+      "showRoot": null,
+      "expectedKind": "butler-chat"
+    },
+    {
+      "page": "pages/auth/privacy",
+      "route": "pages/auth/privacy",
+      "visible": false,
+      "showRoot": null,
+      "expectedKind": "privacy"
+    },
+    {
+      "page": "pages/ticket/ticket",
+      "route": "pages/ticket/ticket",
+      "visible": false,
+      "showRoot": null,
+      "expectedKind": "ticket"
+    },
+    {
+      "page": "pages/staff/scan",
+      "route": "pages/staff/scan",
+      "visible": false,
+      "showRoot": null,
+      "expectedKind": "staff-scan"
+    }
+  ]
+}

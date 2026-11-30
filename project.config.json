@@ -1,0 +1,86 @@
+{
+  "description": "会员空间小程序 · 管家悬浮入口组件演示工程（虚构数据）",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "minifyWXSS": false,
+    "minifyWXML": false,
+    "compileHotReLoad": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "butler-fab-demo",
+  "miniprogramRoot": "miniprogram/",
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "首页",
+          "pathName": "pages/index/index",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "活动详情",
+          "pathName": "pages/event-detail/event-detail",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "活动列表",
+          "pathName": "pages/events/events",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "管家对话页",
+          "pathName": "pages/butler/chat",
+          "query": "entry_page=pages%2Fevent-detail%2Fevent-detail&ctx=evt_8f21c0d4",
+          "scene": null
+        },
+        {
+          "name": "电子票",
+          "pathName": "pages/ticket/ticket",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "员工扫码",
+          "pathName": "pages/staff/scan",
+          "query": "",
+          "scene": null
+        },
+        {
+          "name": "隐私授权",
+          "pathName": "pages/auth/privacy",
+          "query": "",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
+}

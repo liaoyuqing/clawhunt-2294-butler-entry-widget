@@ -1,0 +1,3 @@
+.scan-page { position: relative; min-height: 100vh; background: #000000; }
+.scan-camera { width: 100vw; height: 100vh; }
+.scan-frame { position: absolute; left: 120rpx; right: 120rpx; top: 30%; height: 440rpx; border: 4rpx solid #ffffff; border-radius: 24rpx; }

@@ -1,0 +1,10 @@
+<view class="ticket-page">
+  <view class="ticket-card">
+    <text class="ticket-title">{{ticket.eventTitle}}</text>
+    <view class="ticket-code-box">
+      <text class="ticket-label">入场码</text>
+      <text class="ticket-code">{{ticket.code}}</text>
+    </view>
+    <text class="ticket-tip">请向现场工作人员出示本页</text>
+  </view>
+</view>

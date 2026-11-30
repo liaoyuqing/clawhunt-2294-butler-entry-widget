@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "tool": "automation_evaluate",
+  "clientName": "automator",
+  "result": {
+    "success": true,
+    "result": {
+      "result": {
+        "before": 1,
+        "immediately": 0.6,
+        "at": 1796025944140,
+        "restoreMs": 1000
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "tool": "automation_evaluate",
+  "clientName": "automator",
+  "result": {
+    "success": true,
+    "result": {
+      "result": {
+        "tapped": true
+      }
+    }
+  }
+}

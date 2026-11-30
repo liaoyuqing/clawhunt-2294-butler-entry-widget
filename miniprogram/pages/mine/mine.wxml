@@ -1,0 +1,12 @@
+<view class="page-scroll">
+  <view class="profile">
+    <text class="profile-name">{{member.displayName}}</text>
+    <text class="profile-org">{{member.orgName}}</text>
+  </view>
+  <view class="menu">
+    <view class="menu-item" bindtap="goTicket"><text>我的电子票</text></view>
+    <view class="menu-item" bindtap="goStaffScan"><text>员工扫码</text></view>
+    <view class="menu-item" bindtap="goPrivacy"><text>隐私授权说明</text></view>
+  </view>
+</view>
+<butler-fab id="butlerFab" fab-layer="butler-fab-layer" display="{{fabComponent}}" bind:layoutchange="onFabLayout" bind:dragend="_butlerFabOnDragEnd" bind:fabtap="_butlerFabOnTap" />

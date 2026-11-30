@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "tool": "automation_evaluate",
+  "clientName": "automator",
+  "result": {
+    "success": true,
+    "result": {
+      "result": {
+        "opacity": 1,
+        "at": 1796025822097
+      }
+    }
+  }
+}

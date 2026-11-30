@@ -1,0 +1,7 @@
+.ticket-page { min-height: 100vh; padding: 48rpx 40rpx; background: #1f2a37; box-sizing: border-box; }
+.ticket-card { background: #ffffff; border-radius: 20rpx; padding: 40rpx; text-align: center; }
+.ticket-title { display: block; font-size: 34rpx; font-weight: 600; color: #1f2a37; }
+.ticket-code-box { margin: 32rpx auto; padding: 28rpx; border: 2rpx dashed #c8d2e0; border-radius: 12rpx; text-align: center; }
+.ticket-label { display: block; font-size: 22rpx; color: #8a94a6; }
+.ticket-tip { display: block; margin-top: 24rpx; font-size: 24rpx; color: #8a94a6; }
+.ticket-code { font-size: 26rpx; color: #7b8797; letter-spacing: 4rpx; }

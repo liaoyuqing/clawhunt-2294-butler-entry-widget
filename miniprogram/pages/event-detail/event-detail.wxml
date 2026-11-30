@@ -1,0 +1,18 @@
+<page-meta scroll-top="{{scrollTopState}}" />
+<scroll-view class="page-scroll" scroll-y bindscroll="_butlerFabOnScroll" style="height: 100vh;">
+  <view class="cover"><text class="cover-title">{{event.title}}</text></view>
+  <view class="section">
+    <text class="section-title">活动介绍</text>
+    <text class="section-body">{{event.summary}}</text>
+    <text class="section-body">{{event.agenda}}</text>
+  </view>
+  <view class="signup-gap"></view>
+</scroll-view>
+<view class="signup-bar">
+  <view class="signup-info">
+    <text class="signup-price">¥{{event.priceYuan}}</text>
+    <text class="signup-note">已报名 {{event.signed}} 人</text>
+  </view>
+  <button class="signup-btn" bindtap="onSignup">立即报名</button>
+</view>
+<butler-fab id="butlerFab" fab-layer="butler-fab-layer" bottomOffset="{{fabBottomOffset}}" display="{{fabComponent}}" bind:layoutchange="onFabLayout" bind:dragend="_butlerFabOnDragEnd" bind:fabtap="_butlerFabOnTap" />

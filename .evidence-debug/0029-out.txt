@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "tool": "simulator_open_page",
+  "clientName": "compiler",
+  "result": {
+    "success": true,
+    "page": "pages/ticket/ticket",
+    "query": "",
+    "scene": 1001
+  }
+}

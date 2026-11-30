@@ -1,0 +1,17 @@
+.page-scroll { min-height: 100vh; background: #f4f6f8; padding-bottom: 160rpx; box-sizing: border-box; }
+.page-head { padding: 32rpx; }
+.page-title { font-size: 38rpx; font-weight: 600; color: #1f2a37; }
+.slot { margin: 0 32rpx 20rpx; padding: 28rpx; background: #ffffff; border-radius: 16rpx; display: flex; justify-content: space-between; }
+.slot-name { font-size: 30rpx; color: #1f2a37; }
+.slot-price { font-size: 26rpx; color: #e5484d; }
+
+/* 管家入口的定位层：fixed 铺满可见窗口，作为 movable-view 的坐标系 */
+.butler-fab-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  pointer-events: none;
+}

@@ -1,0 +1,8 @@
+<view class="page-scroll">
+  <view class="page-head"><text class="page-title">空间分时</text></view>
+  <view class="slot" wx:for="{{slots}}" wx:key="id" wx:for-item="item">
+    <text class="slot-name">{{item.room}}</text>
+    <text class="slot-price">{{item.priceYuan}} 元/小时</text>
+  </view>
+</view>
+<butler-fab id="butlerFab" fab-layer="butler-fab-layer" display="{{fabComponent}}" bind:layoutchange="onFabLayout" bind:dragend="_butlerFabOnDragEnd" bind:fabtap="_butlerFabOnTap" />

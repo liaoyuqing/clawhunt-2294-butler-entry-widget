@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "tool": "automation_evaluate",
+  "clientName": "automator",
+  "result": {
+    "success": true,
+    "result": {
+      "result": {
+        "ok": true,
+        "fab": {
+          "id": "",
+          "dataset": {},
+          "left": 315.10003662109375,
+          "right": 373.3396224975586,
+          "top": 529.6000366210938,
+          "bottom": 587.8396224975586,
+          "width": 58.239585876464844,
+          "height": 58.239585876464844
+        },
+        "badge": {
+          "id": "",
+          "dataset": {},
+          "left": 360.339599609375,
+          "right": 376.339599609375,
+          "top": 526.6000366210938,
+          "bottom": 542.6000366210938,
+          "width": 16,
+          "height": 16
+        },
+        "button": {
+          "id": "",
+          "dataset": {
+            "ctx": "",
+            "entryPage": "pages/index/index"
+          },
+          "left": 315.10003662109375,
+          "right": 374.6729545593262,
+          "top": 529.6000366210938,
+          "bottom": 589.1729545593262,
+          "width": 59.57291793823242,
+          "height": 59.57291793823242
+        },
+        "window": {
+          "windowWidth": 390,
+          "windowHeight": 671,
+          "safeArea": {
+            "top": 47,
+            "left": 0,
+            "right": 390,
+            "bottom": 810,
+            "width": 390,
+            "height": 763
+          },
+          "statusBarHeight": 47
+        },
+        "data": {
+          "x": 315.12,
+          "y": 529.56,
+          "size": 58.24,
+          "bottom": 83.2,
+          "opacity": 1
+        },
+        "at": 1796025906244
+      }
+    }
+  }
+}

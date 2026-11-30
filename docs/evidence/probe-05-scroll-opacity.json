@@ -1,0 +1,13 @@
+{
+  "scenario": "scroll-opacity",
+  "trigger": {
+    "before": 1,
+    "immediately": 0.6,
+    "at": 1796025816367,
+    "restoreMs": 1000
+  },
+  "after": {
+    "opacity": 1,
+    "at": 1796025822097
+  }
+}

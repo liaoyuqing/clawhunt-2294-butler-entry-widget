@@ -1,0 +1,17 @@
+.page-scroll { min-height: 100vh; background: #f4f6f8; padding-bottom: 160rpx; box-sizing: border-box; }
+.profile { padding: 48rpx 32rpx; background: #1f2a37; }
+.profile-name { display: block; color: #ffffff; font-size: 38rpx; font-weight: 600; }
+.profile-org { display: block; margin-top: 10rpx; color: #b9c4d4; font-size: 26rpx; }
+.menu { margin: 24rpx 32rpx; background: #ffffff; border-radius: 16rpx; }
+.menu-item { padding: 28rpx; border-bottom: 1rpx solid #eef1f5; font-size: 30rpx; color: #33404f; }
+
+/* 管家入口的定位层：fixed 铺满可见窗口，作为 movable-view 的坐标系 */
+.butler-fab-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  pointer-events: none;
+}

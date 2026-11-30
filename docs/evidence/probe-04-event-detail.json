@@ -1,0 +1,131 @@
+{
+  "scenario": "event-detail-jump-and-avoid-bar",
+  "measured": {
+    "ok": true,
+    "fab": {
+      "id": "",
+      "dataset": {},
+      "left": 12.5,
+      "right": 70.73958587646484,
+      "top": 465.10003662109375,
+      "bottom": 523.3396224975586,
+      "width": 58.239585876464844,
+      "height": 58.239585876464844
+    },
+    "badge": {
+      "id": "",
+      "dataset": {},
+      "left": 57.739585876464844,
+      "right": 73.73958587646484,
+      "top": 462.10003662109375,
+      "bottom": 478.10003662109375,
+      "width": 16,
+      "height": 16
+    },
+    "button": {
+      "id": "",
+      "dataset": {
+        "ctx": "",
+        "entryPage": "pages/event-detail/event-detail"
+      },
+      "left": 12.5,
+      "right": 72.07291793823242,
+      "top": 465.10003662109375,
+      "bottom": 524.6729545593262,
+      "width": 59.57291793823242,
+      "height": 59.57291793823242
+    },
+    "window": {
+      "windowWidth": 390,
+      "windowHeight": 671,
+      "safeArea": {
+        "top": 47,
+        "left": 0,
+        "right": 390,
+        "bottom": 810,
+        "width": 390,
+        "height": 763
+      },
+      "statusBarHeight": 47
+    },
+    "data": {
+      "x": 12.48,
+      "y": 465.08,
+      "size": 58.24,
+      "bottom": 147.68,
+      "opacity": 1
+    },
+    "at": 1796025930694
+  },
+  "page": {
+    "route": "pages/event-detail/event-detail",
+    "window": {
+      "width": 390,
+      "height": 671,
+      "statusBarHeight": 47,
+      "safeArea": {
+        "top": 47,
+        "left": 0,
+        "right": 390,
+        "bottom": 810,
+        "width": 390,
+        "height": 763
+      }
+    },
+    "pageData": {
+      "fabVisible": true,
+      "fabPosition": {
+        "edge": "left",
+        "inset": 12.48
+      },
+      "fabComponent": {
+        "visible": true,
+        "edge": "left",
+        "inset": 12.48,
+        "bottom": 147.68,
+        "windowWidth": 390,
+        "windowHeight": 671,
+        "safeAreaBottom": 0,
+        "bottomOffsetRpx": 124,
+        "entryPage": "pages/event-detail/event-detail"
+      },
+      "fabComponentProps": {
+        "edge": "left",
+        "inset": 12.48,
+        "bottom": 147.68,
+        "x": 12.48,
+        "y": 465.08,
+        "width": 58.24,
+        "height": 58.24,
+        "areaWidth": 390,
+        "areaHeight": 671,
+        "opacity": 1,
+        "page": "pages/event-detail/event-detail"
+      },
+      "fabBottomOffset": 124,
+      "fabLastTap": {
+        "url": "pages/butler/chat?entry_page=pages%2Fevent-detail%2Fevent-detail&ctx=evt_8f21c0d4",
+        "entryPage": "pages/event-detail/event-detail",
+        "ctx": "evt_8f21c0d4",
+        "at": 1796025928757
+      }
+    },
+    "componentData": {
+      "areaWidth": 390,
+      "areaHeight": 671,
+      "fabSize": 58.24,
+      "fabX": 12.48,
+      "fabY": 465.08,
+      "edge": "left",
+      "inset": 12.48,
+      "bottom": 147.68,
+      "opacity": 1,
+      "showBadge": true,
+      "unreadCount": 2,
+      "entryPage": "pages/event-detail/event-detail",
+      "ctxId": "",
+      "showRoot": true
+    },
+    "cache": "{\"edge\":\"left\",\"insetRpx\":0}"
+  }
+}

@@ -1,0 +1,59 @@
+/* 圆形 112rpx 管家入口 + 未读红点；尺寸由宿主 Behavior 换算成 px 后以行内样式下发 */
+/* 坐标系由页面通过 externalClasses="fab-layer" 注入（fixed 铺满窗口）；这里的规则只做兜底 */
+.fab-area {
+  pointer-events: none;
+  z-index: 900;
+}
+
+.fab-view {
+  pointer-events: auto;
+  will-change: transform, opacity;
+  transition: opacity 200ms ease;
+}
+
+.fab-button {
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 6rpx 20rpx rgba(31, 42, 55, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #e6ecf5;
+}
+
+.fab-icon {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.fab-badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 16rpx;
+  background: #e5484d;
+  color: #ffffff;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.fab-badge-text {
+  font-size: 22rpx;
+  line-height: 32rpx;
+  color: #ffffff;
+}
+/* 上下文标记：零尺寸、不可交互，只用于把 entry_page / ctx 同步进渲染树 */
+.fab-ctx-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  pointer-events: none;
+}

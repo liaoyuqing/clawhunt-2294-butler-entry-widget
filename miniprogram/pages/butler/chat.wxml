@@ -1,0 +1,8 @@
+<view class="chat-page">
+  <view class="context-card" wx:if="{{entryPage}}">
+    <text class="context-line">来自：{{entryPage}}</text>
+    <text class="context-line" wx:if="{{contextId}}">上下文：{{contextId}}</text>
+  </view>
+  <view class="bubble bubble-out">{{lastUserText}}</view>
+  <view class="bubble bubble-in">{{lastAnswer}}</view>
+</view>

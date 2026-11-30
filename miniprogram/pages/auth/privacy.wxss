@@ -1,0 +1,4 @@
+.privacy-page { min-height: 100vh; padding: 48rpx 40rpx; background: #ffffff; box-sizing: border-box; }
+.privacy-title { display: block; font-size: 40rpx; font-weight: 600; color: #1f2a37; }
+.privacy-body { display: block; margin-top: 24rpx; font-size: 28rpx; color: #5b6675; line-height: 1.8; }
+.privacy-btn { margin-top: 64rpx; background: #1f6feb; color: #ffffff; border-radius: 44rpx; }

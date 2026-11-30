@@ -1,0 +1,31 @@
+<movable-area
+  class="fab-layer fab-area"
+  style="width: {{areaWidth}}px; height: {{areaHeight}}px; {{layerFixed ? 'position: fixed; left: 0; top: 0; z-index: 900;' : ''}}"
+  wx:if="{{showRoot && areaWidth > 0}}"
+  catchtouchmove="handleDragMove"
+>
+  <!-- 上下文落点：页面 getButlerContext() 只提供 id，点击时拼成 pages/butler/chat?entry_page=&ctx= -->
+  <view class="fab-ctx-marker" data-entry-page="{{entryPage}}" data-ctx="{{ctxId}}" aria-hidden="true">{{ctxId}}</view>
+  <movable-view
+    class="fab-view"
+    style="width: {{fabSize}}px; height: {{fabSize}}px; opacity: {{opacity}};"
+    direction="all"
+    x="{{fabX}}"
+    y="{{fabY}}"
+    inertia="{{false}}"
+    damping="40"
+    friction="6"
+    animation="{{!dragging}}"
+    bindtouchstart="handleTouchStart"
+    bindchange="handleMove"
+    bindtouchend="handleTouchEnd"
+    catchtap="handleTap"
+  >
+    <view class="fab-button" style="width: {{fabSize}}px; height: {{fabSize}}px;" data-entry-page="{{entryPage}}" data-ctx="{{ctxId}}">
+      <image class="fab-icon" src="{{iconPath}}" mode="aspectFit" />
+      <view class="fab-badge" wx:if="{{showBadge}}">
+        <text class="fab-badge-text">{{unreadCount > 99 ? '99+' : unreadCount}}</text>
+      </view>
+    </view>
+  </movable-view>
+</movable-area>

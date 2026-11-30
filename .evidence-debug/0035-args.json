@@ -1,0 +1,4 @@
+[
+  "--fn-source",
+  "function () { var p = getCurrentPages().pop(); var c = p.selectComponent(\"#butlerFab\"); return { showBadge: c ? c.data.showBadge : null, unreadCount: c ? c.data.unreadCount : null }; }"
+]

@@ -1,0 +1,4 @@
+[
+  "--fn-source",
+  "function () { wx.navigateTo({ url: \"/pages/event-detail/event-detail?activityId=evt_8f21c0d4\" }); return { navigating: true }; }"
+]

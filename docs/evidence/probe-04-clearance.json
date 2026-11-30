@@ -1,0 +1,65 @@
+{
+  "scenario": "signup-bar-clearance",
+  "measured": {
+    "ok": true,
+    "bar": {
+      "id": "",
+      "dataset": {},
+      "left": 0,
+      "right": 390,
+      "top": 627.3333740234375,
+      "bottom": 753.3333740234375,
+      "width": 390,
+      "height": 126
+    },
+    "fab": {
+      "id": "",
+      "dataset": {},
+      "left": 12.5,
+      "right": 70.73958587646484,
+      "top": 465.10003662109375,
+      "bottom": 523.3396224975586,
+      "width": 58.239585876464844,
+      "height": 58.239585876464844
+    },
+    "badge": {
+      "id": "",
+      "dataset": {},
+      "left": 57.739585876464844,
+      "right": 73.73958587646484,
+      "top": 462.10003662109375,
+      "bottom": 478.10003662109375,
+      "width": 16,
+      "height": 16
+    },
+    "button": {
+      "id": "",
+      "dataset": {
+        "ctx": "evt_8f21c0d4",
+        "entryPage": "pages/event-detail/event-detail"
+      },
+      "left": 12.5,
+      "right": 72.07291793823242,
+      "top": 465.10003662109375,
+      "bottom": 524.6729545593262,
+      "width": 59.57291793823242,
+      "height": 59.57291793823242
+    },
+    "window": {
+      "windowWidth": 390,
+      "windowHeight": 671,
+      "safeArea": {
+        "top": 47,
+        "left": 0,
+        "right": 390,
+        "bottom": 810,
+        "width": 390,
+        "height": 763
+      },
+      "statusBarHeight": 47
+    },
+    "gapPx": 103.99,
+    "barHeightPx": 126,
+    "windowHeight": 671
+  }
+}

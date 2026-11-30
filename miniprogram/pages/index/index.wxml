@@ -1,0 +1,12 @@
+<page-meta scroll-top="{{scrollTop}}" />
+<scroll-view class="page-scroll" scroll-y bindscroll="_butlerFabOnScroll" style="height: 100vh;">
+  <view class="hero">
+    <text class="hero-title">会员空间</text>
+    <text class="hero-sub">今日活动 3 场 · 待对接商机 5 条</text>
+  </view>
+  <view class="card" wx:for="{{cards}}" wx:key="id" wx:for-item="card">
+    <text class="card-title">{{card.title}}</text>
+    <text class="card-body">{{card.body}}</text>
+  </view>
+</scroll-view>
+<butler-fab id="butlerFab" fab-layer="butler-fab-layer" display="{{fabComponent}}" bind:layoutchange="onFabLayout" bind:dragend="_butlerFabOnDragEnd" bind:fabtap="_butlerFabOnTap" />

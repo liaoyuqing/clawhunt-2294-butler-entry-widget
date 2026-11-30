@@ -1,0 +1,8 @@
+<scroll-view class="page-scroll" scroll-y bindscroll="_butlerFabOnScroll" style="height: 100vh;">
+  <view class="page-head"><text class="page-title">知识库</text></view>
+  <view class="article" wx:for="{{articles}}" wx:key="id" wx:for-item="item">
+    <text class="article-title">{{item.title}}</text>
+    <text class="article-tag">{{item.tag}}</text>
+  </view>
+</scroll-view>
+<butler-fab id="butlerFab" fab-layer="butler-fab-layer" display="{{fabComponent}}" bind:layoutchange="onFabLayout" bind:dragend="_butlerFabOnDragEnd" bind:fabtap="_butlerFabOnTap" />

@@ -1,0 +1,4 @@
+<view class="scan-page">
+  <camera class="scan-camera" mode="scanCode" />
+  <view class="scan-frame"></view>
+</view>

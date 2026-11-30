@@ -1,0 +1,5 @@
+<view class="privacy-page">
+  <text class="privacy-title">隐私保护指引</text>
+  <text class="privacy-body">为提供服务，我们会在你授权后读取必要的账号信息；你可以随时在设置中撤回授权。</text>
+  <button class="privacy-btn" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="onAgree">同意并继续</button>
+</view>

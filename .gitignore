@@ -1,0 +1,10 @@
+node_modules/
+miniprogram/**/*.js
+miniprogram/**/*.js.map
+miniprogram/**/*.d.ts
+miniprogram/pages/**/*.json
+miniprogram/components/**/*.json
+!miniprogram/app.json
+!miniprogram/sitemap.json
+clean/
+coverage/

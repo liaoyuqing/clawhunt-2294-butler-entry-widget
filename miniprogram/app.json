@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/events/events",
+    "pages/event-detail/event-detail",
+    "pages/articles/articles",
+    "pages/space/space",
+    "pages/mine/mine",
+    "pages/butler/chat",
+    "pages/auth/privacy",
+    "pages/ticket/ticket",
+    "pages/staff/scan"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1f2a37",
+    "navigationBarTitleText": "会员空间",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f6f8"
+  },
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#1f6feb",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/events/events", "text": "活动" },
+      { "pagePath": "pages/space/space", "text": "空间" },
+      { "pagePath": "pages/mine/mine", "text": "我的" }
+    ]
+  },
+  "globalComponents": {
+    "butler-fab": "/components/butler-fab/butler-fab"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,24 @@
+.page-scroll { height: 100vh; background: #f4f6f8; }
+.cover { height: 360rpx; background: linear-gradient(135deg, #1f2a37, #3b6fd0); padding: 40rpx 32rpx; box-sizing: border-box; }
+.cover-title { color: #ffffff; font-size: 42rpx; font-weight: 600; }
+.section { margin: 24rpx 32rpx; padding: 28rpx; background: #ffffff; border-radius: 16rpx; }
+.section-title { display: block; font-size: 32rpx; font-weight: 600; color: #1f2a37; }
+.section-body { display: block; margin-top: 12rpx; font-size: 26rpx; color: #5b6675; line-height: 1.6; }
+.signup-gap { height: 260rpx; }
+/* 固定底部报名栏：高度 112rpx + 安全区，按钮需抬到它上面 */
+.signup-bar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(112rpx + env(safe-area-inset-bottom)); padding: 0 32rpx; padding-bottom: env(safe-area-inset-bottom); display: flex; align-items: center; justify-content: space-between; background: #ffffff; box-shadow: 0 -4rpx 16rpx rgba(31,42,55,0.08); z-index: 800; }
+.signup-info { display: flex; flex-direction: column; }
+.signup-price { font-size: 36rpx; font-weight: 600; color: #e5484d; }
+.signup-note { font-size: 22rpx; color: #8a94a6; }
+.signup-btn { margin: 0; background: #1f6feb; color: #ffffff; font-size: 30rpx; padding: 0 48rpx; height: 80rpx; line-height: 80rpx; border-radius: 40rpx; }
+
+/* 管家入口的定位层：fixed 铺满可见窗口，作为 movable-view 的坐标系 */
+.butler-fab-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  pointer-events: none;
+}

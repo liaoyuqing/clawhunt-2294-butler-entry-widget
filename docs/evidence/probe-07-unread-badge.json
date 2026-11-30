@@ -1,0 +1,7 @@
+{
+  "scenario": "unread-badge",
+  "unread": {
+    "showBadge": true,
+    "unreadCount": 2
+  }
+}

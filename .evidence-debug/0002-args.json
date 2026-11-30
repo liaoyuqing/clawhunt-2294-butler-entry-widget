@@ -1,0 +1,4 @@
+[
+  "--fn-source",
+  "function () { wx.clearStorageSync(); return { cleared: true }; }"
+]

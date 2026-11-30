@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "tool": "simulator_screenshot",
+  "clientName": "compiler",
+  "result": {
+    "success": true,
+    "path": "E:\\Temp\\wechatide-simulator-screenshot-1796025910562-hipm09.jpg",
+    "imageWidth": 428,
+    "imageHeight": 927
+  }
+}
