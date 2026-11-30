@@ -3,7 +3,7 @@ import {
   BUTLER_FAB_BEHAVIOR,
   installFabBridge,
 } from '../miniprogram/behaviors/butler-fab-behavior';
-import { buildButlerChatUrl, parseQuery } from '../miniprogram/behaviors/butler-fab-context';
+import { BUTLER_CHAT_ROUTE, buildButlerChatUrl, parseQuery, sanitizeEntryPage } from '../miniprogram/behaviors/butler-fab-context';
 import { FAB_EXCLUSIONS, isExcludedPage, normalizePagePath } from '../miniprogram/behaviors/butler-fab-exclusions';
 import { createPage, installWxMock, type WxMock } from './helpers/wx-mock';
 
@@ -56,6 +56,24 @@ describe('活动详情页点击跳转参数（AC3）', () => {
     expect(buildButlerChatUrl('pages/event-detail/event-detail', { id: 'evt_8f21c0d4' })).toBe(
       'pages/butler/chat?entry_page=pages%2Fevent-detail%2Fevent-detail&ctx=evt_8f21c0d4',
     );
+  });
+
+  it('entry_page 白名单：站外地址、双斜杠、路径回溯与非内部路由一律退化为空串', () => {
+    expect(sanitizeEntryPage('pages/index/index')).toBe('pages/index/index');
+    expect(sanitizeEntryPage('/pages/space/space')).toBe('pages/space/space');
+    expect(sanitizeEntryPage('https://evil.example.com/x')).toBe('');
+    expect(sanitizeEntryPage('//evil.example.com')).toBe('');
+    expect(sanitizeEntryPage('pages/../../etc/passwd')).toBe('');
+    expect(sanitizeEntryPage('pages/index/index?x=1')).toBe('');
+    expect(sanitizeEntryPage('not-a-page')).toBe('');
+    expect(sanitizeEntryPage(undefined)).toBe('');
+    // 恶意路径不会拼进跳转地址：URL 里 entry_page 为空串
+    const url = buildButlerChatUrl('https://evil.example.com/x', { id: 'a&b=c' });
+    const parsed = parseQuery(url.split('?')[1]);
+    expect(parsed.entry_page).toBe('');
+    // ctx 里的 & 与 = 被编码，不会多出查询参数
+    expect(parsed.ctx).toBe('a&b=c');
+    expect(Object.keys(parsed).sort()).toEqual(['ctx', 'entry_page']);
   });
 
   it('上下文里的 id 去空格，特殊字符被编码后能原样还原', () => {

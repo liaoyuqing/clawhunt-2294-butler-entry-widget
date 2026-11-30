@@ -7,6 +7,17 @@ export interface ButlerContextPayload {
   id: string;
 }
 
+/**
+ * entry_page 白名单校验：只接受小程序内部页面路径，形如 pages/<段>(/<段>)*，段只允许
+ * 字母、数字、下划线与连字符。任何站外地址、双斜杠、.. 回溯、空白或非法字符都退化为空串，
+ * 保证拼接结果永远是小程序内部路由，不会被当成外部跳转或被注入额外查询参数。
+ */
+export function sanitizeEntryPage(input: unknown): string {
+  const raw = String(input == null ? '' : input).replace(/^\/+/, '');
+  const INTERNAL_PATH = /^pages\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*$/;
+  return INTERNAL_PATH.test(raw) ? raw : '';
+}
+
 /** 对话页路由（拼地址与断言只引用这一处） */
 export const BUTLER_CHAT_ROUTE = 'pages/butler/chat';
 
@@ -19,7 +30,7 @@ export const EMPTY_CTX = '';
  * 对话页统一用 decodeURIComponent 还原，避免路径被当成多级 query 切坏。
  */
 export function buildButlerChatUrl(entryPage: string, context: ButlerContextPayload | null | undefined): string {
-  const page = String(entryPage || '').replace(/^\/+/, '');
+  const page = sanitizeEntryPage(entryPage);
   const ctxId = context && typeof context.id === 'string' ? context.id.trim() : EMPTY_CTX;
   const query: string[] = ['entry_page=' + encodeURIComponent(page), 'ctx=' + encodeURIComponent(ctxId)];
   return BUTLER_CHAT_ROUTE + '?' + query.join('&');

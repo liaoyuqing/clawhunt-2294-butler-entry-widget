@@ -7,14 +7,14 @@
 ```
 npm ci
 npm run typecheck      # tsc --noEmit，退出码 0
-npm run test           # vitest run，5 个测试文件、40 个用例全部通过
+npm run test           # vitest run，5 个测试文件、41 个用例全部通过
 npm run check:pages    # 扫描 app.json 的全部页面（脚本内部会先编译 .ts，无需手工 build）
 npm run evidence       # 需要本机微信开发者工具与已登录的小程序项目
 ```
 
 最近一次实测输出（2026-11-30）：
 
-- `npx vitest run` → Test Files 5 passed (5)，Tests 40 passed (40)，退出码 0。
+- `npx vitest run` → Test Files 5 passed (5)，Tests 41 passed (41)，退出码 0。
 - `node scripts/check-adoption.mjs` → `{"scanned":10,"adopted":6,"excluded":4,"missing_not_excluded":0,"missing_pages":[]}`，退出码 0。
 - 证据脚本产出的截图与探针 JSON 在 `docs/evidence/`。
 
