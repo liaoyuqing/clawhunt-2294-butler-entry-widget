@@ -13,6 +13,9 @@ import {
 } from '../miniprogram/behaviors/butler-fab-geometry';
 import { createPage, installWxMock, type WxMock } from './helpers/wx-mock';
 
+/** 位置缓存键按「站点 + 会话」隔离：默认匿名会话、默认站点 */
+const POS_KEY = 'butler_fab_position_v1::default::anon';
+
 let mock: WxMock;
 let messages: FabMessage[] = [];
 
@@ -79,7 +82,7 @@ describe('拖动松手吸附最近边缘 + 写缓存', () => {
     page._butlerFabOnDragEnd({ x: 24, y: 400, width: 56, height: 56 });
     expect(page.data.fabPosition.edge).toBe('left');
     expect(page.data.fabPosition.inset).toBe(24);
-    const saved = JSON.parse(mock.storage['butler_fab_position_v1']);
+    const saved = JSON.parse(mock.storage[POS_KEY]);
     expect(saved).toEqual({ edge: 'left', insetRpx: 48 });
     expect(messages.some((m) => m.type === 'butler-fab:position' && m.payload.edge === 'left')).toBe(true);
   });
@@ -89,7 +92,7 @@ describe('拖动松手吸附最近边缘 + 写缓存', () => {
     page._butlerFabOnDragEnd({ x: 295, y: 300, width: 56, height: 56 });
     expect(page.data.fabPosition.edge).toBe('right');
     expect(page.data.fabPosition.inset).toBe(24);
-    expect(JSON.parse(mock.storage['butler_fab_position_v1'])).toEqual({ edge: 'right', insetRpx: 48 });
+    expect(JSON.parse(mock.storage[POS_KEY])).toEqual({ edge: 'right', insetRpx: 48 });
   });
 
   it('越过窗口边界的拖动先被夹回窗口内再吸附', () => {
@@ -120,7 +123,7 @@ describe('拖动松手吸附最近边缘 + 写缓存', () => {
   });
 
   it('缓存越界（换小屏后距边超过窗口）时收回到边界内', () => {
-    installWxMock({ windowWidth: 320, storage: { butler_fab_position_v1: JSON.stringify({ edge: 'left', insetRpx: 900 }) } });
+    installWxMock({ windowWidth: 320, storage: { [POS_KEY]: JSON.stringify({ edge: 'left', insetRpx: 900 }) } });
     const page = createPage(BUTLER_FAB_BEHAVIOR, 'pages/mine/mine');
     BUTLER_FAB_BEHAVIOR.lifetimes.attached.call(page);
     const maxInset = rpxToPx(750 - 112 - 24, 320);
@@ -128,17 +131,41 @@ describe('拖动松手吸附最近边缘 + 写缓存', () => {
   });
 
   it('缓存损坏时回落默认位置，不抛错', () => {
-    installWxMock({ storage: { butler_fab_position_v1: '{not-json' } });
+    installWxMock({ storage: { [POS_KEY]: '{not-json' } });
     const page = createPage(BUTLER_FAB_BEHAVIOR, 'pages/index/index');
     BUTLER_FAB_BEHAVIOR.lifetimes.attached.call(page);
     expect(page.data.fabPosition).toEqual({ edge: 'right', inset: 16 });
+  });
+
+  it('位置缓存按「站点 + 会话」隔离：换账号后不继承上一个人的吸附边', () => {
+    const first = installWxMock({ storage: { site_id: 'site-a', member_access_token: 'token-alice' } });
+    const pageA = openPage('pages/index/index');
+    pageA._butlerFabOnDragEnd({ x: 24, y: 400, width: 56, height: 56 });
+    expect(pageA.data.fabPosition.edge).toBe('left');
+    const keysA = Object.keys(first.storage).filter((k) => k.startsWith('butler_fab_position_v1'));
+    expect(keysA).toHaveLength(1);
+    expect(keysA[0].startsWith('butler_fab_position_v1::site-a::')).toBe(true);
+    // 键里只有令牌的短哈希，不出现原文
+    expect(keysA[0].includes('token-alice')).toBe(false);
+
+    // 同一台设备换另一个会员登录：读不到 alice 的位置，回到默认右侧
+    installWxMock({ storage: { site_id: 'site-a', member_access_token: 'token-bob' } });
+    const pageB = createPage(BUTLER_FAB_BEHAVIOR, 'pages/index/index');
+    BUTLER_FAB_BEHAVIOR.lifetimes.attached.call(pageB);
+    expect(pageB.data.fabPosition.edge).toBe('right');
+
+    // 换站点同理
+    installWxMock({ storage: { site_id: 'site-b', member_access_token: 'token-alice', [POS_KEY]: JSON.stringify({ edge: 'left', insetRpx: 48 }) } });
+    const pageC = createPage(BUTLER_FAB_BEHAVIOR, 'pages/index/index');
+    BUTLER_FAB_BEHAVIOR.lifetimes.attached.call(pageC);
+    expect(pageC.data.fabPosition.edge).toBe('right');
   });
 
   it('重置后删除缓存并回到默认右侧位置', () => {
     const page = openPage('pages/index/index');
     page._butlerFabOnDragEnd({ x: 24, y: 400, width: 56, height: 56 });
     page._butlerFabReset();
-    expect(mock.storage['butler_fab_position_v1']).toBeUndefined();
+    expect(mock.storage[POS_KEY]).toBeUndefined();
     expect(page.data.fabPosition).toEqual({ edge: 'right', inset: 16 });
   });
 });

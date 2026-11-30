@@ -27,6 +27,7 @@ export const FAB_EVENTS = {
   position: 'butler-fab:position',
   context: 'butler-fab:context',
   reset: 'butler-fab:reset',
+  unread: 'butler-fab:unread',
 } as const;
 
 export type FabEventType = (typeof FAB_EVENTS)[keyof typeof FAB_EVENTS];
@@ -76,11 +77,38 @@ function readWindowWidth(): number {
   }
 }
 
+/**
+ * 位置缓存的隔离维度：站点 + 会话。
+ * 同一台设备可能被不同会员/不同门店的账号登录，若只用一个全局键，
+ * 上一个人的吸附边会被下一个人继承（多租户状态泄漏）。
+ * 站点从 app 全局数据 siteId 取，会话取其短哈希，避免把令牌原文写进缓存键。
+ */
+function readCacheScope(): string {
+  const wxApi = getWx();
+  let siteId = '';
+  let tokenTail = 'anon';
+  try {
+    if (typeof wxApi.getStorageSync === 'function') {
+      siteId = String(wxApi.getStorageSync('site_id') || '').trim();
+      const token = String(wxApi.getStorageSync('member_access_token') || '');
+      if (token) {
+        let h = 5381;
+        for (let i = 0; i < token.length; i += 1) h = ((h * 33) ^ token.charCodeAt(i)) >>> 0;
+        tokenTail = h.toString(36).slice(0, 8);
+      }
+    }
+  } catch (err) {
+    // 读不到就退回匿名维度
+  }
+  const site = siteId.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32) || 'default';
+  return FAB_CONFIG.storageKey + '::' + site + '::' + tokenTail;
+}
+
 function readBookmark(): LayoutBookmark | null {
   const wxApi = getWx();
   if (typeof wxApi.getStorageSync !== 'function') return null;
   try {
-    const raw = wxApi.getStorageSync(FAB_CONFIG.storageKey);
+    const raw = wxApi.getStorageSync(readCacheScope());
     if (!raw) return null;
     const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
     if (!parsed || (parsed.edge !== 'left' && parsed.edge !== 'right')) return null;
@@ -96,7 +124,7 @@ function writeBookmark(bookmark: LayoutBookmark): void {
   const wxApi = getWx();
   if (typeof wxApi.setStorageSync !== 'function') return;
   try {
-    wxApi.setStorageSync(FAB_CONFIG.storageKey, JSON.stringify(bookmark));
+    wxApi.setStorageSync(readCacheScope(), JSON.stringify(bookmark));
   } catch (err) {
     // 缓存写失败不影响本次交互，下次启动回落到默认位置。
   }
@@ -217,6 +245,8 @@ const BUTLER_FAB_BEHAVIOR_DEF = {
   },
   pageLifetimes: {
     show(this: any) {
+      // 页面重新显示：App 层已按前台周期去重请求，这里把最近一次未读结果同步给按钮，不发新请求。
+      emitFab(FAB_EVENTS.unread, { reason: 'page-show', at: Date.now() });
       // 从对话页返回 / 首次进入（attach 之后才有的页面属性在这里已经全部就绪）：
       // 重新读一次位置缓存，并按本页最终的 route 与属性重算渲染快照，保证跨页面一致。
       this.setData({ fabPosition: restorePosition(readWindowWidth()) });
@@ -345,7 +375,7 @@ const BUTLER_FAB_BEHAVIOR_DEF = {
       const wxApi = getWx();
       if (typeof wxApi.removeStorageSync === 'function') {
         try {
-          wxApi.removeStorageSync(FAB_CONFIG.storageKey);
+          wxApi.removeStorageSync(readCacheScope());
         } catch (err) {
           // 忽略缓存清理失败
         }

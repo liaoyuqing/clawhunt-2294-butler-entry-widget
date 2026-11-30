@@ -7,20 +7,20 @@
 ```
 npm ci
 npm run typecheck      # tsc --noEmit，退出码 0
-npm run test           # vitest run，5 个测试文件、41 个用例全部通过
+npm run test           # vitest run，5 个测试文件、42 个用例全部通过
 npm run check:pages    # 扫描 app.json 的全部页面（脚本内部会先编译 .ts，无需手工 build）
 npm run evidence       # 需要本机微信开发者工具与已登录的小程序项目
 ```
 
 最近一次实测输出（2026-11-30）：
 
-- `npx vitest run` → Test Files 5 passed (5)，Tests 41 passed (41)，退出码 0。
+- `npx vitest run` → Test Files 5 passed (5)，Tests 42 passed (42)，退出码 0。
 - `node scripts/check-adoption.mjs` → `{"scanned":10,"adopted":6,"excluded":4,"missing_not_excluded":0,"missing_pages":[]}`，退出码 0。
 - 证据脚本产出的截图与探针 JSON 在 `docs/evidence/`。
 
 ## 二、组件与 Behavior
 
-组件位于 `miniprogram/components/butler-fab/`（`butler-fab.ts` / `.wxml` / `.wxss` / `.json`）。圆形 112rpx，管家图标与未读红点；默认距右 32rpx、距底 160rpx（tabBar 与安全区之上）；用 movable-area / movable-view 承载，松手后吸附到较近的一侧边缘，位置写入本地缓存 `butler_fab_pos`，新页面 attached 时读回；页面传 `bottomOffset` 时可继续抬高，越界值按 0 处理。
+组件位于 `miniprogram/components/butler-fab/`（`butler-fab.ts` / `.wxml` / `.wxss` / `.json`）。圆形 112rpx，管家图标与未读红点；默认距右 32rpx、距底 160rpx（tabBar 与安全区之上）；用 movable-area / movable-view 承载，松手后吸附到较近的一侧边缘，位置写入本地缓存（键为 `butler_fab_position_v1::<站点>::<会话短哈希>`，按站点与会话隔离，换账号不继承上一个人的位置），新页面 attached 时读回；页面传 `bottomOffset` 时可继续抬高，越界值按 0 处理。
 
 Behavior 位于 `miniprogram/behaviors/butler-fab-behavior.ts`，承担三件事：把组件需要的上下文暴露给页面（`getButlerContext()` 由页面实现，只传 id 之类的轻量标识）、按 `butler-fab-exclusions.ts` 判定当前页面是否在排除名单内、以及把长列表滚动的透明度与回到前台时的未读查询串起来。几何换算集中在 `butler-fab-geometry.ts`。
 
