@@ -1,4 +1,0 @@
-[
-  "--fn-source",
-  "function () { var p = getCurrentPages().pop(); var c = p.selectComponent('#butlerFab'); var w = wx.getWindowInfo(); var d = p.data || {}; var cd = (c && c.data) || {}; return { route: p.route, window: { width: w.windowWidth, height: w.windowHeight, statusBarHeight: w.statusBarHeight, safeArea: w.safeArea }, pageData: { fabVisible: d.fabVisible, fabPosition: d.fabPosition, fabComponent: d.fabComponent, fabComponentProps: d.fabComponentProps, fabBottomOffset: d.fabBottomOffset, fabLastTap: d.fabLastTap }, componentData: c ? { areaWidth: cd.areaWidth, areaHeight: cd.areaHeight, fabSize: cd.fabSize, fabX: cd.fabX, fabY: cd.fabY, edge: cd.edge, inset: cd.inset, bottom: cd.bottom, opacity: cd.opacity, showBadge: cd.showBadge, unreadCount: cd.unreadCount, entryPage: cd.entryPage, ctxId: cd.ctxId, showRoot: cd.showRoot } : null, cache: wx.getStorageSync('butler_fab_position_v1') || null }; }"
-]

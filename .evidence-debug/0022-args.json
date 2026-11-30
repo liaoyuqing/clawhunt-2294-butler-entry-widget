@@ -1,4 +1,0 @@
-[
-  "--fn-source",
-  "function () { var p = getCurrentPages().pop(); var c = p.selectComponent(\"#butlerFab\"); return { opacity: c ? c.data.opacity : null, at: Date.now() }; }"
-]

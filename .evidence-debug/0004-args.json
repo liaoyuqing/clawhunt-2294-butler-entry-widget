@@ -1,4 +1,0 @@
-[
-  "--fn-source",
-  "function () { var p = getCurrentPages().pop(); var c = p.selectComponent('#butlerFab'); if (c && typeof c.measureRendered === 'function') return c.measureRendered(); return { ok: false, reason: 'component-missing' }; }"
-]

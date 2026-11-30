@@ -1,1 +1,0 @@
-{"cmd":"wechatide -c automator automation_evaluate --project \"E:\\AI接单\\Clawhunt-2\\delivery\\work\\2294\\repo\" \"--fn-source\" \"function () { var p = getCurrentPages().pop(); return p.measureSignupClearance(); }\"","len":187,"start":"-c automator automation_evaluate --project \"E:\\AI接单\\Clawhunt-2\\delivery\\work\\2294\\repo\" \"--fn-source\" \"function () { var"}

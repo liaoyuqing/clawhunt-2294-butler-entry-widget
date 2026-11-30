@@ -1,4 +1,0 @@
-[
-  "--fn-source",
-  "function () { var p = getCurrentPages().pop(); return p.measureSignupClearance(); }"
-]

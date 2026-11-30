@@ -3,11 +3,11 @@
   "trigger": {
     "before": 1,
     "immediately": 0.6,
-    "at": 1796025816367,
+    "at": 1796025944140,
     "restoreMs": 1000
   },
   "after": {
     "opacity": 1,
-    "at": 1796025822097
+    "at": 1796025949972
   }
 }

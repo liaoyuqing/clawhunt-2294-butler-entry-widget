@@ -1,1 +1,0 @@
-["pages/butler/chat=hidden","pages/auth/privacy=hidden","pages/ticket/ticket=hidden","pages/staff/scan=hidden"]

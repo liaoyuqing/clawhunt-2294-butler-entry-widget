@@ -166,6 +166,8 @@ await sleep(2500);
 evaluate(S.reset);
 await sleep(800);
 openPage('pages/index/index');
+await sleep(1200);
+openPage('pages/index/index');
 await sleep(2500);
 
 // 1) 默认位置
@@ -173,7 +175,7 @@ const home = await evaluate(MEASURE_FN);
 const homeSnap = evaluate(SNAPSHOT_FN);
 save('probe-01-default-position', { scenario: 'default-position', measured: home, page: homeSnap });
 step('default-position', { ok: home.ok, bottomRpx: home.data ? Math.round((home.data.bottom / (home.window.windowWidth / 750)) * 100) / 100 : null });
-await sleep(600);
+await sleep(2200);
 screenshot('shot-01-default-position');
 
 // 2) 拖动吸附到左侧

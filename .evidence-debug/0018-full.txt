@@ -1,1 +1,0 @@
-{"cmd":"wechatide -c compiler simulator_screenshot --project \"E:\\AI接单\\Clawhunt-2\\delivery\\work\\2294\\repo\"","len":87,"start":"-c compiler simulator_screenshot --project \"E:\\AI接单\\Clawhunt-2\\delivery\\work\\2294\\repo\""}

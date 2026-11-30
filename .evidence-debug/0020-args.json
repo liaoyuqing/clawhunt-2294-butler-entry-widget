@@ -1,4 +1,0 @@
-[
-  "--fn-source",
-  "function () { var p = getCurrentPages().pop(); var c = p.selectComponent(\"#butlerFab\"); var before = c ? c.data.opacity : null; p._butlerFabOnScroll(); var immediately = c ? c.data.opacity : null; return { before: before, immediately: immediately, at: Date.now(), restoreMs: 1000 }; }"
-]
