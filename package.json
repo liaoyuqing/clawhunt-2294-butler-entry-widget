@@ -7,9 +7,10 @@
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check:pages": "node scripts/build.mjs && node scripts/check-adoption.mjs",
+    "check:pages": "node scripts/check-adoption.mjs",
     "evidence": "node scripts/evidence-runner.mjs",
-    "verify": "npm run typecheck && npm run test && npm run check:pages && npm run evidence"
+    "verify": "npm run typecheck && npm run test && npm run check:pages && npm run evidence",
+    "adoption": "node scripts/check-adoption.mjs"
   },
   "devDependencies": {
     "miniprogram-api-typings": "3.12.2",

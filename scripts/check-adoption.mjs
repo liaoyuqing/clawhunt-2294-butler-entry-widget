@@ -89,6 +89,18 @@ function pad(value, width) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  // 直接跑本脚本时先编译一次 TypeScript：检查脚本判的是 .ts 源码，
+  // 而小程序运行需要同目录的 .js 产物。构建是幂等的，已经编译过再跑一遍也只会覆盖同名文件。
+  if (process.argv.indexOf('--no-build') === -1) {
+    try {
+      await import('node:child_process').then(({ execFileSync }) =>
+        execFileSync(process.execPath, [path.join(here, 'build.mjs')], { stdio: 'inherit', cwd: path.resolve(here, '..') }),
+      );
+    } catch (err) {
+      console.error('[check-adoption] 构建失败，先修复 scripts/build.mjs 再检查：', err && err.message ? err.message : err);
+      process.exit(2);
+    }
+  }
   const appArgIndex = process.argv.indexOf('--app');
   const srcRoot = appArgIndex > -1 ? path.resolve(process.argv[appArgIndex + 1]) : defaultRoot;
   const result = runCheck(srcRoot);

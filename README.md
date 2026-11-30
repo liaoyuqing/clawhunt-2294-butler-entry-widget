@@ -8,7 +8,7 @@
 npm ci
 npm run typecheck      # tsc --noEmit，退出码 0
 npm run test           # vitest run，5 个测试文件、40 个用例全部通过
-npm run check:pages    # 编译 .ts 为 .js 后再扫描 app.json 的全部页面
+npm run check:pages    # 扫描 app.json 的全部页面（脚本内部会先编译 .ts，无需手工 build）
 npm run evidence       # 需要本机微信开发者工具与已登录的小程序项目
 ```
 
@@ -49,7 +49,7 @@ methods: {
 <butler-fab bottom-offset="{{95}}" />
 ```
 
-接入完成后跑 `npm run check:pages`，脚本会列出每个页面的 behaviors / 组件 / 状态，`missing_not_excluded` 必须为 0。
+接入完成后跑 `npm run check:pages`（等价于 `node scripts/check-adoption.mjs`，不需要事先构建：脚本第一步会自动执行 `node scripts/build.mjs`，且构建幂等），脚本会列出每个页面的 behaviors / 组件 / 状态，`missing_not_excluded` 必须为 0。只想检查、不想要构建产物时加 `--no-build`。
 
 ## 四、排除名单
 
@@ -77,4 +77,4 @@ methods: {
 1. 小程序页面全部为虚构数据（活动、文章、空间、会员中心均为桩页面），只用来证明组件在真实页面结构下的接入形态与几何位置。
 2. 未读红点走 `GET /api/mini/butler/unread` 的 mock 客户端（`miniprogram/services/butler-client.ts`），真实接口接入时替换该层即可，组件与 Behavior 不改。
 3. `npm run evidence` 依赖本机微信开发者工具的自动化端口与已登录会话；没有开发者工具的环境只能跑前三步，截图与探针以仓库内已有产物为准。
-4. `.js` 编译产物不入库（见 `.gitignore`），`check:pages` 会先 `npm run build` 再扫描。
+4. `.js` 编译产物不入库（见 `.gitignore`）：`node scripts/check-adoption.mjs` 自己会先编译，`npm test` 走 vitest 直接读 `.ts`，两条路径都不依赖手工 build。
