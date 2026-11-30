@@ -7,13 +7,22 @@ export interface ButlerContextPayload {
   id: string;
 }
 
+/** 对话页路由（拼地址与断言只引用这一处） */
+export const BUTLER_CHAT_ROUTE = 'pages/butler/chat';
+
+/** 页面没有实体上下文时，ctx 用空串占位，保证 entry_page 与 ctx 两个参数始终成对出现 */
+export const EMPTY_CTX = '';
+
+/**
+ * 拼对话页地址：pages/butler/chat?entry_page=<page>&ctx=<id>。
+ * 两个参数都做 encodeURIComponent，页面路径里的斜杠会被编码成 %2F，
+ * 对话页统一用 decodeURIComponent 还原，避免路径被当成多级 query 切坏。
+ */
 export function buildButlerChatUrl(entryPage: string, context: ButlerContextPayload | null | undefined): string {
   const page = String(entryPage || '').replace(/^\/+/, '');
-  const ctxId = context && typeof context.id === 'string' ? context.id.trim() : '';
-  const query: string[] = ['entry_page=' + encodeURIComponent(page)];
-  // ctx 为空时只传 entry_page，避免把字符串 "undefined" 传给对话页。
-  if (ctxId) query.push('ctx=' + encodeURIComponent(ctxId));
-  return 'pages/butler/chat?' + query.join('&');
+  const ctxId = context && typeof context.id === 'string' ? context.id.trim() : EMPTY_CTX;
+  const query: string[] = ['entry_page=' + encodeURIComponent(page), 'ctx=' + encodeURIComponent(ctxId)];
+  return BUTLER_CHAT_ROUTE + '?' + query.join('&');
 }
 
 /** 把 chat? 的查询串还原成对象，供单元测试与对话页复用 */
