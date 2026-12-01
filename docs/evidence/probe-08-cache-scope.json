@@ -1,0 +1,15 @@
+{
+  "scenario": "cache-scope",
+  "capturedAt": "2026-12-01T08:18:59.863Z",
+  "route": "pages/events/events",
+  "storage": {
+    "currentSizeKb": 1,
+    "keys": [
+      "butler_fab_position_v1::default::anon"
+    ],
+    "values": {
+      "butler_fab_position_v1::default::anon": "{\"edge\":\"left\",\"insetRpx\":0}"
+    }
+  },
+  "note": "键 = butler_fab_position_v1::<站点>::<会话短哈希>，实测站点取默认值 default、未登录会话取 anon，值里只有吸附边与间距，不含令牌原文。"
+}

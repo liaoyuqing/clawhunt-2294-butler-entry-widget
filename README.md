@@ -15,6 +15,7 @@ npm run test           # vitest run，5 个测试文件、42 个用例
 npm run check:pages    # 扫描 app.json 的全部页面；脚本对每个页面读 .ts/.js 两种后缀，未接入且不在排除名单即计入 missing
 npm run evidence       # 需要本机微信开发者工具与已登录的小程序项目
 npm run record:video   # 重录 AC2 的拖动/吸附/切页录屏，同样需要开发者工具与 ffmpeg
+npm run states         # 把 docs/evidence 下的探针与录屏实测值汇成 docs/checks/ac-states.log（纯文本，逐行 期望值/实测值/证据文件）
 npm run fresh          # 清干净构建产物后跑 typecheck + test + check:pages + 取证
 ```
 
@@ -89,6 +90,10 @@ methods: {
 | 3 活动详情页跳转参数含 entry_page 与活动 id | `tests/jump-and-exclusion.test.ts`；探针 `probe-04-event-detail.json`、截图 `shot-04-event-detail-jump.jpg` |
 | 4 带底部报名栏的页面中按钮不遮挡报名栏 | 探针 `probe-04-clearance.json`（gapPx 103.99，报名栏高 126px），截图 `shot-05-signup-bar-clearance.jpg` |
 | 5 排除名单 4 类页面不显示按钮 | `tests/jump-and-exclusion.test.ts`；截图 `shot-07-excluded-ticket.jpg`、`shot-08-excluded-privacy.jpg`、`shot-09-excluded-butler-chat.jpg` |
+
+### 纯文本状态表
+
+平台通常只读仓库文本、不解析图片和视频，所以 `npm run states` 把每条 AC 的「期望值 / 实测值 / 证据文件 / 结论」按行写进 `docs/checks/ac-states.log`（13 行，13 行 PASS）。这张表由 `scripts/ac-states.mjs` 读 `docs/evidence/` 下的探针 JSON 现算，表格里没有手写常量；探针或录屏记录变了，表会跟着变，数字对不上时脚本以非 0 退出码报错。
 
 ### 录屏的取证方式
 

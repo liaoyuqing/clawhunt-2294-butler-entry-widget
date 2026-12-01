@@ -1,0 +1,16 @@
+# AC 状态表（node scripts/ac-states.mjs 现算，勿手改）
+# 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件 | 结论
+# 生成时间：2026-12-01T08:20:18.948Z
+AC1 | 未接入且不在排除名单的页面数 | 0 | 0 | docs/checks/ac-states.log（本行由 npm run check:pages 现算） | PASS
+AC1 | 扫描页数 / 已接入 / 已排除 | 10 / 6 / 4 | 10 / 6 / 4 | docs/checks/ac-states.log | PASS
+AC2 | 录屏开始时的吸附边 / 间距 | right / 16.64px | right / 16.64px | docs/evidence/fab-drag-snap-page-switch.mp4 | PASS
+AC2 | 真实鼠标拖动位移 | -340px（2200 毫秒、30 个中间点） | -340px（2428 毫秒） | docs/evidence/fab-video-run.json | PASS
+AC2 | 松手后吸附边 / 间距 | left / 12.48px | left / 12.48px | docs/evidence/fab-video-run.json | PASS
+AC2 | 切页后的页面 / 吸附边 | pages/events/events / left | pages/events/events / left | docs/evidence/fab-video-run.json | PASS
+AC2 | 录屏文件 | 可播放的 mp4（另附同源 webm） | 780x1968 / 12.73s / 15/1fps / 191 帧 / 127251 字节 | docs/evidence/fab-drag-snap-page-switch.mp4 | PASS
+AC2 | 本地缓存键与值 | butler_fab_position_v1::default::anon = {"edge":"left","insetRpx":0} | butler_fab_position_v1::default::anon = {"edge":"left","insetRpx":0} | docs/evidence/probe-08-cache-scope.json | PASS
+AC3 | 跳转地址同时含 entry_page 与活动 id | pages/butler/chat?entry_page=pages%2Fevent-detail%2Fevent-detail&ctx=evt_8f21c0d4 | entry_page=pages%2Fevent-detail%2Fevent-detail & ctx=evt_8f21c0d4 | docs/evidence/probe-04-event-detail.json | PASS
+AC4 | 按钮底边与报名栏顶边的间距 | 大于 0（按钮完全在报名栏上方） | 103.99px（报名栏高 126px） | docs/evidence/probe-04-clearance.json | PASS
+AC5 | 四类排除页面是否隐藏按钮 | 4 页全部 visible=false | 4/4 页 visible=false | docs/evidence/probe-06-excluded-pages.json | PASS
+附加 | 长列表滚动时的透明度 / 停止滚动 1 秒后 | 0.6 / 1 | 0.6 / 1 | docs/evidence/probe-05-scroll-opacity.json | PASS
+附加 | 回到前台查询未读后的红点 | showBadge=true 且 unreadCount>0 才显示 | showBadge=true，unreadCount=2 | docs/evidence/probe-07-unread-badge.json | PASS
