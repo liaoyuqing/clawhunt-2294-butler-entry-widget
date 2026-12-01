@@ -39,7 +39,10 @@ App({
   },
   onShow() {
     markAppShow();
-    void readUnreadOnce();
+    // 回到前台：只发一次 GET /api/mini/butler/unread；结果广播给所有页面上的管家入口
+    void readUnreadOnce().then((outcome) => {
+      bridge.emit({ type: FAB_EVENTS.unread, payload: outcome as unknown as Record<string, unknown> });
+    });
   },
   fabHost,
   /** 诊断：只读返回管家入口注入是否生效（自动化脚本 getApp().describeFabRuntime() 直接调用） */

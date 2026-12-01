@@ -50,6 +50,10 @@ for (const file of walk(srcRoot)) {
   compiled += 1;
 }
 
+// 组件声明文件（{ "component": true }）是源码的一部分，不走构建产物忽略规则
+const componentJson = path.join(srcRoot, 'components', 'butler-fab', 'butler-fab.json');
+if (fs.existsSync(componentJson)) fs.writeFileSync(componentJson, fs.readFileSync(componentJson, 'utf8'), 'utf8');
+
 const appJson = JSON.parse(fs.readFileSync(path.join(srcRoot, 'app.json'), 'utf8'));
 const fabComponent = appJson.globalComponents && appJson.globalComponents['butler-fab'];
 let pageJsonCount = 0;
@@ -79,12 +83,17 @@ fs.writeFileSync(path.join(srcRoot, 'app-meta.json'), JSON.stringify(meta, null,
 
 const mockSrc = path.join(srcRoot, 'app-mock.js');
 const appJs = path.join(srcRoot, 'app.js');
-if (fs.existsSync(mockSrc) && fs.existsSync(appJs) && meta.useMock) {
-  const head = "// 构建产物：mock 开关打开时先装接口拦截层，再执行 app.js -- mock-boot\nrequire('./app-mock.js');\n";
+const APP_MOCK_HEAD = [
+  "// 构建产物：mock 开关打开时先装接口拦截层，再执行 app.js -- mock-boot",
+  "require('./app-mock.js');",
+].join('\n');
+if (fs.existsSync(appJs)) {
+  // 每次构建都重写 app.js 头部：先剥掉上次注入的 mock 引导，再按本次开关决定是否装回。
   const body = fs.readFileSync(appJs, 'utf8');
-  if (!body.includes('-- mock-boot')) {
-    fs.writeFileSync(appJs, head + body, 'utf8');
-  }
+  const clean = body.includes('-- mock-boot') ? body.slice(body.indexOf('-- mock-boot') + '-- mock-boot'.length).replace(/^\r?\n/, '') : body;
+  const wantMock = fs.existsSync(mockSrc) && meta.useMock;
+  const next = wantMock ? APP_MOCK_HEAD + '\n' + clean : clean;
+  if (next !== body) fs.writeFileSync(appJs, next, 'utf8');
 }
 
 console.log('[build] ts files compiled      :', compiled);

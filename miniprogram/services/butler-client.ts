@@ -57,12 +57,16 @@ function requestUnread(): Promise<UnreadOutcome> {
     return Promise.resolve({ ok: true, unread: 0, source: 'mock' });
   }
   const meta = readAppMeta();
+  // mock 模式：本地 mock 服务（mock/services/butler-unread.js 拦截 request）回填同一份响应结构，
+  // 不发起真实网络请求；联调时把 app-meta 的 useMock 关掉、apiBase 换成网关域名即可。
   const source: 'mock' | 'remote' = meta.useMock || !meta.apiBase ? 'mock' : 'remote';
-  const url = (meta.apiBase || 'mock://local') + FAB_CONFIG.unreadEndpoint;
+  // 小程序 wx.request 的 url 必须是绝对地址：mock 模式下用本地 mock 契约地址（app-mock.js 拦截这段路径）,
+  // 真机联调时 apiBase 来自构建期环境变量 BUTLER_API_BASE。
+  const requestUrl = (meta.apiBase || 'https://mock.local') + FAB_CONFIG.unreadEndpoint;
   const token = readSessionToken();
   return new Promise<UnreadOutcome>((resolve) => {
     wxApi.request?.({
-      url,
+      url: requestUrl,
       method: 'GET',
       timeout: REQUEST_TIMEOUT_MS,
       header: token ? { authorization: 'Bearer ' + token } : {},

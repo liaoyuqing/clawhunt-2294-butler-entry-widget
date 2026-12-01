@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-01T08:07:41.450Z",
+  "capture": {
+    "tool": "scripts/fab-video-capture.py（mss 逐帧抓屏 + Windows SendInput 真实鼠标事件）",
+    "window": "butler-fab-demo",
+    "crop": {
+      "x": 76,
+      "y": 220,
+      "width": 439,
+      "height": 950
+    },
+    "requestedFps": 15,
+    "frames": 190,
+    "captureSpanSeconds": 12.7,
+    "effectiveFps": 14.908
+  },
+  "phases": {
+    "initial": {
+      "edge": "right",
+      "inset": 16.64,
+      "bottom": 83.2,
+      "page": "pages/index/index"
+    },
+    "drag": {
+      "from": [
+        1447,
+        1044
+      ],
+      "to": [
+        1107,
+        1044
+      ],
+      "dxPx": -340,
+      "startedAtMs": 2458.1,
+      "endedAtMs": 4885.8
+    },
+    "snapped": {
+      "edge": "left",
+      "inset": 12.48,
+      "page": "pages/index/index"
+    },
+    "switched": {
+      "edge": "left",
+      "inset": 12.48,
+      "page": "pages/events/events",
+      "clickedAtMs": 7867.4
+    }
+  },
+  "outputs": {
+    "mp4": {
+      "file": "fab-drag-snap-page-switch.mp4",
+      "bytes": 127251,
+      "durationSeconds": 12.73,
+      "width": 780,
+      "height": 1968,
+      "fps": "15/1",
+      "frames": 191,
+      "sha256": "c10aa09f8ac7411f168e8634d5292b3029844fec626adda3ec18a793178eed1a"
+    },
+    "webm": {
+      "file": "fab-drag-snap-page-switch.webm",
+      "bytes": 152941,
+      "durationSeconds": 12.73,
+      "width": 780,
+      "height": 1968,
+      "fps": "15/1",
+      "frames": null,
+      "sha256": "fd5aa6b22fccb89f53998b5fe9b3338410d3a98bf3c09876df0e984194e99354"
+    }
+  }
+}

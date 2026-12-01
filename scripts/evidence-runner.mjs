@@ -43,6 +43,13 @@ function call(client, tool, extra = []) {
   const body = out.slice(out.indexOf('{'));
   const parsed = JSON.parse(body);
   if (!parsed.ok || !parsed.result || parsed.result.success === false) {
+    // 自动化通道偶发超时：重新拉起工程窗口后重试一次（不改动任何断言条件）
+    if (String(body).indexOf('timeout waiting for automator response') >= 0 && !globalThis.__retriedTransport) {
+      globalThis.__retriedTransport = true;
+      execFileSync('wechatide -c ide open_project_window --project "' + project + '"', { encoding: 'utf8', shell: true });
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 12000);
+      return call(client, tool, extra);
+    }
     const err = new Error(client + '.' + tool + ' 失败：' + body.slice(0, 400));
     err.callIndex = callSeq;
     throw err;
@@ -70,9 +77,36 @@ function unwrap(value) {
   return current;
 }
 
+const TIMEOUT_PATTERN = 'timeout waiting for automator';
+
+function evaluateOnce(fn) {
+  return unwrap(call('automator', 'automation_evaluate', ['--fn-source', oneLineSource(fn)]).result);
+}
+
+let lastCallAt = 0;
+
+/**
+ * 每次调用之间留出间隔：连续打 automation_evaluate 时开发者工具会短暂无响应（timeout waiting for automator response）。
+ * 遇到这种可恢复的忙态就等一会儿重试一次；重试的是只读探针或幂等的交互驱动，不会重复产生业务副作用。
+ */
 function evaluate(fn) {
-  const result = call('automator', 'automation_evaluate', ['--fn-source', oneLineSource(fn)]);
-  return unwrap(result.result);
+  const wait = 450 - (Date.now() - lastCallAt);
+  if (wait > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, wait);
+  lastCallAt = Date.now();
+  try {
+    return evaluateOnce(fn);
+  } catch (err) {
+    if (!String(err && err.message).includes(TIMEOUT_PATTERN)) throw err;
+    // 忙态：重新连一次开发者工具窗口再重试（open_project_window 是只读的窗口唤起，不改工程状态）
+    try {
+      call('ide', 'open_project_window', []);
+    } catch (ignored) {
+      // 重连失败也继续重试一次
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 6000);
+    lastCallAt = Date.now();
+    return evaluateOnce(fn);
+  }
 }
 function openPage(page) {
   call('compiler', 'simulator_open_page', ['--page', page]);
@@ -161,50 +195,48 @@ function step(name, value) {
   writeFileSync(path.join(DEBUG_DIR, 'marker-' + report.steps.length + '-' + name + '.txt'), JSON.stringify(value), 'utf8');
 }
 
+// 1) 默认位置（先清缓存、重开首页，保证是干净的默认状态）
 openPage('pages/index/index');
-await sleep(2500);
+await sleep(2000);
 evaluate(S.reset);
 await sleep(800);
 openPage('pages/index/index');
-await sleep(1200);
-openPage('pages/index/index');
 await sleep(2500);
-
-// 1) 默认位置
-const home = await evaluate(MEASURE_FN);
+const home = evaluate(MEASURE_FN);
 const homeSnap = evaluate(SNAPSHOT_FN);
 save('probe-01-default-position', { scenario: 'default-position', measured: home, page: homeSnap });
 step('default-position', { ok: home.ok, bottomRpx: home.data ? Math.round((home.data.bottom / (home.window.windowWidth / 750)) * 100) / 100 : null });
-await sleep(2200);
+await sleep(1500);
 screenshot('shot-01-default-position');
 
-// 2) 拖动吸附到左侧
+// 2) 拖动：按住按钮拖到左半屏松手，观察吸附结果与缓存
+await sleep(1200);
 evaluate(S.dragLeft);
-await sleep(700);
+await sleep(1800);
 const afterDrag = evaluate(SNAPSHOT_FN);
-writeFileSync(path.join(DEBUG_DIR, 'afterdrag.json'), JSON.stringify(afterDrag), 'utf8');
 save('probe-02-snap-left', { scenario: 'drag-and-snap', page: afterDrag });
-step('drag-and-snap', afterDrag && afterDrag.pageData ? afterDrag.pageData.fabPosition : { debug: Object.keys(afterDrag || {}) });
-await sleep(600);
+step('drag-and-snap', afterDrag && afterDrag.pageData ? afterDrag.pageData.fabPosition : { debug: 'unexpected-shape' });
+await sleep(1500);
 screenshot('shot-02-snap-left-edge');
-
 // 3) 跨页保持
+await sleep(1200);
 evaluate(S.goEventDetail);
-await sleep(2200);
+await sleep(3500);
 const detail = evaluate(SNAPSHOT_FN);
 save('probe-03-cross-page', { scenario: 'cross-page-keep', page: detail });
 step('cross-page-keep', { edge: detail.pageData.fabPosition && detail.pageData.fabPosition.edge, ctx: detail.componentData && detail.componentData.ctxId });
 
 // 4) 活动详情：报名栏避让（真实渲染盒 + 页面报名栏矩形）
-await sleep(600);
+await sleep(1800);
 const clearance = evaluate(S.measureClearance);
 save('probe-04-clearance', { scenario: 'signup-bar-clearance', measured: clearance });
 step('signup-bar-clearance', clearance && typeof clearance === 'object' ? { gapPx: clearance.gapPx, barHeightPx: clearance.barHeightPx } : clearance);
 screenshot('shot-05-signup-bar-clearance');
 
 // 4b) 点管家入口：记录真实跳转 URL
+await sleep(1200);
 evaluate(S.tapFab);
-await sleep(400);
+await sleep(1200);
 const detailMeasure = evaluate(MEASURE_FN);
 const detailSnap = evaluate(SNAPSHOT_FN);
 save('probe-04-event-detail', { scenario: 'event-detail-jump-and-avoid-bar', measured: detailMeasure, page: detailSnap });
@@ -215,7 +247,7 @@ screenshot('shot-05-signup-bar-clearance');
 
 // 5) 长列表滚动透明度
 openPage('pages/articles/articles');
-await sleep(2200);
+await sleep(3500);
 const scrollStart = evaluate(S.scrollOnce);
 await sleep(600);
 screenshot('shot-06-scroll-opacity');
@@ -224,11 +256,15 @@ const scrollAfter = evaluate(S.readOpacity);
 save('probe-05-scroll-opacity', { scenario: 'scroll-opacity', trigger: scrollStart, after: scrollAfter });
 step('scroll-opacity', { immediately: scrollStart && scrollStart.immediately, after: scrollAfter && scrollAfter.opacity });
 
+// 5b) 未读红点：截图留证（自动化的每次调用约 1.7 秒，截图要跟在同一轮交互之后）
+await sleep(400);
+screenshot('shot-12-unread-badge');
+
 // 6) 排除名单
 const excluded = [];
 for (const item of S.excludedPages) {
   openPage(item.page);
-  await sleep(1600);
+  await sleep(3000);
   const snap = evaluate(SNAPSHOT_FN);
   excluded.push({ page: item.page, route: snap.route, visible: snap.pageData.fabVisible, showRoot: snap.componentData && snap.componentData.showRoot, expectedKind: item.kind });
   if (item.kind === 'ticket') { await sleep(2500); screenshot('shot-07-excluded-ticket'); }
@@ -240,7 +276,7 @@ step('excluded-pages', excluded.map((x) => x.page + '=' + (x.visible ? 'visible'
 
 // 7) 未读红点（mock 接口）
 openPage('pages/index/index');
-await sleep(2200);
+await sleep(4000);
 const unread = evaluate(S.readBadge);
 save('probe-07-unread-badge', { scenario: 'unread-badge', unread });
 step('unread-badge', unread);
@@ -248,3 +284,4 @@ step('unread-badge', unread);
 report.finishedAt = new Date().toISOString();
 writeFileSync(path.join(evidenceDir, 'evidence-report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
 console.log('[evidence] done -> ' + evidenceDir);
+process.exitCode = 0;

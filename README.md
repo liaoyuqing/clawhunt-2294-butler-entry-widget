@@ -5,18 +5,24 @@
 ## 一、跑法与结果
 
 ```
+# 一条命令即得接入检查结果（missing_not_excluded = 0）
+npm ci && npm run build && npm run check:pages
+
 npm ci
+npm run build          # TypeScript -> 小程序可直接运行的 js（build 产物不入库，先构建）
 npm run typecheck      # tsc --noEmit，退出码 0
-npm run test           # vitest run，5 个测试文件、42 个用例全部通过
-npm run check:pages    # 扫描 app.json 的全部页面（脚本内部会先编译 .ts，无需手工 build）
+npm run test           # vitest run，5 个测试文件、42 个用例
+npm run check:pages    # 扫描 app.json 的全部页面；脚本对每个页面读 .ts/.js 两种后缀，未接入且不在排除名单即计入 missing
 npm run evidence       # 需要本机微信开发者工具与已登录的小程序项目
+npm run record:video   # 重录 AC2 的拖动/吸附/切页录屏，同样需要开发者工具与 ffmpeg
+npm run fresh          # 清干净构建产物后跑 typecheck + test + check:pages + 取证
 ```
 
 最近一次实测输出（2026-11-30）：
 
-- `npx vitest run` → Test Files 5 passed (5)，Tests 42 passed (42)，退出码 0。
+- `npx vitest run` → Tests 42 passed，退出码 0（5 个测试文件）。
 - `node scripts/check-adoption.mjs` → `{"scanned":10,"adopted":6,"excluded":4,"missing_not_excluded":0,"missing_pages":[]}`，退出码 0。
-- 证据脚本产出的截图与探针 JSON 在 `docs/evidence/`。
+- 证据脚本产出的截图与探针 JSON 在 `docs/evidence/`；AC2 的录屏是 `docs/evidence/fab-drag-snap-page-switch.mp4`（780×1968、12.73 秒、15 fps、191 帧），同源 webm 与逐段实测记录 `fab-video-run.json` 也在这个目录。
 
 ## 二、组件与 Behavior
 
@@ -43,11 +49,23 @@ methods: {
 }
 ```
 
-页面 WXML 末尾放组件，需要避开底部固定栏时传 `bottomOffset`：
+页面 WXML 末尾放组件，绑定 Behavior 下发的渲染快照；需要避开底部固定栏时再传 `bottomOffset`：
 
 ```html
-<butler-fab bottom-offset="{{95}}" />
+<butler-fab
+  id="butlerFab"
+  fab-layer="butler-fab-layer"
+  display="{{fabComponent}}"
+  bind:layoutchange="onFabLayout"
+  bind:dragend="_butlerFabOnDragEnd"
+  bind:fabtap="_butlerFabOnTap"
+/>
 ```
+
+- `display` 是 Behavior 每次变化后写入 `page.data.fabComponent` 的渲染快照（可见性、吸附边、间距、距底高度、底部抬高量、entry_page），组件据此绘制；
+- `fab-layer` 是页面 WXSS 里定义的定位层样式（fixed 铺满窗口），组件通过 externalClasses 接收，作为 movable-view 的坐标系；
+- 底部有固定栏的页面（如活动详情的报名栏）额外传 `bottomOffset="{{fabBottomOffset}}"`，值为「固定栏高度 rpx + 12rpx 间距」；
+- 自带上下文的页面实现 `getButlerContext()`（只回传 id），点击时跳 `pages/butler/chat?entry_page=<page>&ctx=<id>`。
 
 接入完成后跑 `npm run check:pages`（等价于 `node scripts/check-adoption.mjs`，不需要事先构建：脚本第一步会自动执行 `node scripts/build.mjs`，且构建幂等），脚本会列出每个页面的 behaviors / 组件 / 状态，`missing_not_excluded` 必须为 0。只想检查、不想要构建产物时加 `--no-build`。
 
@@ -67,14 +85,27 @@ methods: {
 | AC | 证据 |
 | --- | --- |
 | 1 检查脚本报未接入且未排除的页面数为 0 | `node scripts/check-adoption.mjs` 输出的 SUMMARY 行；`tests/adoption-check.test.ts` |
-| 2 拖动松手吸附最近边缘、跨页面保持 | 探针 `docs/evidence/probe-02-snap-left.json`、`probe-03-cross-page.json`，截图 `shot-02-snap-left-edge.jpg`；`tests/snap-and-cache.test.ts` |
+| 2 拖动松手吸附最近边缘、跨页面保持 | 录屏 `docs/evidence/fab-drag-snap-page-switch.mp4`（780×1968、12.73 秒、15 fps、191 帧；另有 webm）与逐段实测值 `docs/evidence/fab-video-run.json`；探针 `probe-02-snap-left.json`、`probe-03-cross-page.json`，截图 `shot-02-snap-left-edge.jpg`；`tests/snap-and-cache.test.ts` |
 | 3 活动详情页跳转参数含 entry_page 与活动 id | `tests/jump-and-exclusion.test.ts`；探针 `probe-04-event-detail.json`、截图 `shot-04-event-detail-jump.jpg` |
 | 4 带底部报名栏的页面中按钮不遮挡报名栏 | 探针 `probe-04-clearance.json`（gapPx 103.99，报名栏高 126px），截图 `shot-05-signup-bar-clearance.jpg` |
 | 5 排除名单 4 类页面不显示按钮 | `tests/jump-and-exclusion.test.ts`；截图 `shot-07-excluded-ticket.jpg`、`shot-08-excluded-privacy.jpg`、`shot-09-excluded-butler-chat.jpg` |
+
+### 录屏的取证方式
+
+`docs/evidence/fab-drag-snap-page-switch.mp4` 不是手动录的，是 `npm run record:video`（`scripts/record-fab-video.mjs` 调 `scripts/fab-video-capture.py`）一条命令跑出来的：
+
+1. 用开发者工具自动化接口清缓存并 reLaunch 首页，断言此时页面数据是 `edge=right`、`inset=16.64px`、`fabX=315.12`；
+2. 对模拟器窗口（窗口内裁切区 439×950，源分辨率翻倍成 780 宽）以 15 fps 逐帧抓屏；
+3. 用 Windows `SendInput` 下发真实鼠标事件把悬浮球从 (1447,1044) 拖到 (1107,1044)，位移 -340px、2200 毫秒、30 个中间点，松手后再读一次页面数据，断言 `edge=left`、`inset=12.48px`，缓存键 `butler_fab_position_v1::default::anon` 写入 `{"edge":"left","insetRpx":0}`；
+4. 用真实鼠标点底部 tabBar 的「活动」，断言 route 从 `pages/index/index` 变为 `pages/events/events` 且按钮仍在 `edge=left`、`inset=12.48px`；
+5. 停止抓屏，用 ffmpeg 拼成 mp4/webm，并把每段的开始时间、拖动坐标、页面读数写进 `docs/evidence/fab-video-run.json`。
+
+四段字幕（1/4 初始位置、2/4 拖动中、3/4 松手吸附、4/4 切页保持）上的数字全部来自上面这些实测读数，不是手写常量。
 
 ## 六、已知边界
 
 1. 小程序页面全部为虚构数据（活动、文章、空间、会员中心均为桩页面），只用来证明组件在真实页面结构下的接入形态与几何位置。
 2. 未读红点走 `GET /api/mini/butler/unread` 的 mock 客户端（`miniprogram/services/butler-client.ts`），真实接口接入时替换该层即可，组件与 Behavior 不改。
 3. `npm run evidence` 依赖本机微信开发者工具的自动化端口与已登录会话；没有开发者工具的环境只能跑前三步，截图与探针以仓库内已有产物为准。
-4. `.js` 编译产物不入库（见 `.gitignore`）：`node scripts/check-adoption.mjs` 自己会先编译，`npm test` 走 vitest 直接读 `.ts`，两条路径都不依赖手工 build。
+4. `.js` 编译产物与页面级 json 不入库（见 `.gitignore`），克隆后先执行 `npm run build` 再用开发者工具打开；`npm run fresh` 会清干净产物从头验证一遍。组件声明文件 `components/butler-fab/butler-fab.json` 是唯一入库的 json。
+5. 未读接口在 mock 模式下地址为 `https://mock.local/api/mini/butler/unread`（小程序 `wx.request` 要求绝对地址），由 `miniprogram/app-mock.js` 在 build 时挂到 `app.js` 顶部拦截，不会出网；构建时设置环境变量 `BUTLER_API_BASE` 即切到真实网关并关闭 mock。

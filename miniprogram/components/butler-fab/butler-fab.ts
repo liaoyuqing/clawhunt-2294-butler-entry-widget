@@ -108,14 +108,21 @@ Component({
       self._touch = null;
       self._lastPoint = null;
       this._onMessage = (msg: FabMessage) => this._handleMessage(msg);
-      this._onUnread = (outcome: UnreadOutcome) => {
-        const count = outcome && outcome.ok ? outcome.unread : 0;
+      /**
+       * 未读权威值在 App 层（回到前台时调一次 GET /api/mini/butler/unread）。
+       * 组件自己不重复请求：订阅 App 广播的未读消息，页面重新挂载或重新显示时读一次缓存。
+       */
+      const applyUnread = (outcome: any) => {
+        const count = outcome && outcome.ok ? Number(outcome.unread) || 0 : 0;
+        self._unreadDebug = (self._unreadDebug || 0) + 1;
+        self._lastUnread = { outcome: outcome || null, count, at: Date.now() };
         this.setData({ unreadCount: count, showBadge: count > 0 });
         this.triggerEvent('unreadchange', { unread: count });
       };
+      this._onUnread = applyUnread;
       this._offBridge = subscribeFab(this._onMessage);
-      this._onUnread(getCachedUnread());
-      void readUnreadOnce().then((outcome: UnreadOutcome) => this._onUnread(outcome));
+      applyUnread(getCachedUnread());
+      void readUnreadOnce().then(applyUnread);
       this.triggerEvent('ready', {});
     },
     detached(this: any) {
@@ -133,12 +140,27 @@ Component({
         this._setLayout(rect, { width: this.data.areaWidth, height: this.data.areaHeight });
       } else if (msg.type === FAB_EVENTS.opacity) {
         this.setData({ opacity: Number(payload.opacity) || 1 });
+      } else if (msg.type === FAB_EVENTS.unread) {
+        // 两条来源：App 回到前台拿到未读结果后广播；页面重新显示时由 Behavior 提醒。
+        // 判断依据是 App 层缓存，组件自己不发请求。
+        const outcome = payload && typeof payload.ok === 'boolean' ? payload : getCachedUnread();
+        (this as any)._onUnread && (this as any)._onUnread(outcome);
       } else if (msg.type === FAB_EVENTS.context) {
         // 页面的 getButlerContext() 变了（如活动详情切换了活动），把上下文同步渲染出来，
         // 调试器/自动化可以直接从渲染树读到 entry_page 与 ctx，而不只是内存状态。
         const context = (payload.context || {}) as { id?: string };
         this.setData({ ctxId: context.id ? String(context.id) : '' });
       }
+    },
+    /** 页面重新显示时补一次未读（App 层已按前台周期去重请求，这里只读缓存，不发请求） */
+    /** 诊断：最近一次未读计算结果（只读） */
+    readUnreadDebug() {
+      const self = this as any;
+      return { calls: self._unreadDebug || 0, last: self._lastUnread || null, merged: getCachedUnread(), badge: this.data.showBadge, count: this.data.unreadCount };
+    },
+    _syncUnreadFromCache() {
+      const handler = (this as any)._onUnread;
+      if (typeof handler === 'function') handler(getCachedUnread());
     },
     /** 从 wx 窗口信息读一次尺寸：组件自己读，不依赖页面在哪个时机广播 */
     _adoptWindowMetrics() {

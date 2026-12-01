@@ -1,10 +1,37 @@
 node_modules/
+
+# 构建产物：ts 编译出的 js 由 scripts/build.mjs 现生成
 miniprogram/**/*.js
+!miniprogram/app-mock.js
 miniprogram/**/*.js.map
 miniprogram/**/*.d.ts
+# 页面/组件的 json 由构建生成（组件声明 json 见下面的例外）
 miniprogram/pages/**/*.json
-miniprogram/components/**/*.json
 !miniprogram/app.json
 !miniprogram/sitemap.json
+
+# 取证脚本的中间记录
+.evidence-debug/
+.video-frames/
+
 clean/
 coverage/
+# 本地取证/调试脚本（不属于交付物）
+scripts/dbg-*.mjs
+scripts/f.mjs
+/.evidence-debug/
+/probe-*.js
+/ev-fn.txt
+/snap-fn*.js
+/var-*.js
+/z*.js
+/w-*.js
+/r-*.js
+/nav.js
+/st*.js
+/m1.js
+/m2.js
+/sel*.js
+/rect*.js
+/prime-nav.js
+/drv-*.js

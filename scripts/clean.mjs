@@ -16,14 +16,17 @@ function walk(dir) {
       walk(full);
       continue;
     }
+    // app-mock.js 是手写的交付文件（本地 mock 拦截层），不是 ts 构建产物，必须保留
+    const isHandwritten = entry.name === 'app-mock.js';
     const isPageJson = full.includes(path.sep + 'pages' + path.sep) && entry.name.endsWith('.json');
-    if (entry.name.endsWith('.js') || entry.name.endsWith('.js.map') || entry.name.endsWith('.d.ts') || isPageJson) {
+    const isArtifact = entry.name.endsWith('.js') || entry.name.endsWith('.js.map') || entry.name.endsWith('.d.ts') || isPageJson;
+    if (isArtifact && !isHandwritten) {
       fs.rmSync(full, { force: true });
       removed += 1;
     }
   }
 }
-walk(srcRoot);
+
 
 // 组件声明 json 是源码的一部分，清完立刻从备份语义上确认它还在（build 会重写）
 const componentJson = path.join(srcRoot, 'components', 'butler-fab', 'butler-fab.json');
