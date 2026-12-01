@@ -99,7 +99,7 @@ Component({
     ctxId: '',
     /** 根节点是否渲染（排除名单页面由 Behavior 的 visible=false 关掉） */
     showRoot: true,
-    /** movable-area 铺满可见窗口（fixed）；关闭后在文档流里占位，仅供不需要覆盖窗口的场景 */
+    /** movable-area 铺满可见窗口（fixed）；关闭后在文档流里参与布局，仅供不需要覆盖窗口的场景 */
     layerFixed: true,
   },
   lifetimes: {

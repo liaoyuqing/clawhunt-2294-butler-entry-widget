@@ -21,7 +21,7 @@ export function sanitizeEntryPage(input: unknown): string {
 /** 对话页路由（拼地址与断言只引用这一处） */
 export const BUTLER_CHAT_ROUTE = 'pages/butler/chat';
 
-/** 页面没有实体上下文时，ctx 用空串占位，保证 entry_page 与 ctx 两个参数始终成对出现 */
+/** 页面没有实体上下文时，ctx 传空串，保证 entry_page 与 ctx 两个参数始终成对出现 */
 export const EMPTY_CTX = '';
 
 /**

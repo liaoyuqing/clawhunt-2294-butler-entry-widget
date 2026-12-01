@@ -1,6 +1,6 @@
 # AC 状态表（node scripts/ac-states.mjs 现算，勿手改）
 # 字段：AC | 状态项 | 期望值 | 实测值 | 证据文件 | 结论
-# 生成时间：2026-12-01T08:20:18.948Z
+# 生成时间：2026-12-01T08:37:41.640Z
 AC1 | 未接入且不在排除名单的页面数 | 0 | 0 | docs/checks/ac-states.log（本行由 npm run check:pages 现算） | PASS
 AC1 | 扫描页数 / 已接入 / 已排除 | 10 / 6 / 4 | 10 / 6 / 4 | docs/checks/ac-states.log | PASS
 AC2 | 录屏开始时的吸附边 / 间距 | right / 16.64px | right / 16.64px | docs/evidence/fab-drag-snap-page-switch.mp4 | PASS

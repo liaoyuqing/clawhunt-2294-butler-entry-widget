@@ -10,6 +10,9 @@ miniprogram/pages/**/*.json
 !miniprogram/app.json
 !miniprogram/sitemap.json
 
+# 开发者工具的个人偏好文件，每台机器不同，不入库
+project.private.config.json
+
 # 取证脚本的中间记录
 .evidence-debug/
 .video-frames/
